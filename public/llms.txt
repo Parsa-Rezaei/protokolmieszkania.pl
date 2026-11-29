@@ -1,0 +1,14 @@
+# ProtokolMieszkania.pl
+
+> Bezpłatny generator protokołu zdawczo-odbiorczego mieszkania online (po polsku). Na telefonie: stany liczników ze zdjęciami, klucze, stan pomieszczeń, dwa podpisy palcem na ekranie i gotowy PDF. Dane i zdjęcia zostają na urządzeniu użytkownika. Pełny PDF ze zdjęciami, podpisami i pieczęcią czasu: 9,99 zł (BLIK, karta).
+
+## Narzędzia
+- [Protokół zdawczo-odbiorczy mieszkania – generator PDF](https://protokolmieszkania.pl/): najem zwykły, najem okazjonalny, sprzedaż (rynek wtórny i pierwotny), wydanie i zwrot lokalu.
+- [Kalkulator taksy notarialnej, PCC i opłat sądowych 2026](https://protokolmieszkania.pl/#notariusz): stawki maksymalne wg § 3 rozporządzenia MS, VAT 23%, wypisy, PCC 2% ze zwolnieniem pierwszego mieszkania, wpisy w księdze wieczystej.
+- [Kalkulator ryczałtu od najmu prywatnego i rentowności](https://protokolmieszkania.pl/#najem): 8,5% do 100 000 zł, 12,5% od nadwyżki, próg 200 000 zł dla małżonków.
+- [Weryfikacja pieczęci protokołu](https://protokolmieszkania.pl/#weryfikacja)
+
+## Informacje
+- [Regulamin](https://protokolmieszkania.pl/regulamin.html)
+- [Polityka prywatności](https://protokolmieszkania.pl/polityka-prywatnosci.html)
+- [Kontakt i reklama](https://protokolmieszkania.pl/kontakt.html)

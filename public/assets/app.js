@@ -391,7 +391,7 @@
         }
         draw();
       });
-      return h('label', { class: 'btn-file min-h-[40px] px-3 py-2 text-xs' }, [label, input]);
+      return h('label', { class: 'btn-file min-h-[44px] px-3 py-2 text-xs' }, [label, input]);
     }
     function draw() {
       box.replaceChildren();
@@ -456,7 +456,7 @@
     const title = h('h3', { class: 'font-semibold text-slate-800', text: kind.label });
     const removeBtn = h('button', {
       type: 'button',
-      class: 'btn-ghost min-h-[36px] px-2 py-1 text-xs text-red-700',
+      class: 'btn-ghost min-h-[44px] px-2 py-1 text-xs text-red-700',
       text: 'Usuń',
       'aria-label': 'Usuń licznik: ' + kind.label,
       on: {
@@ -562,7 +562,7 @@
     });
     const removeRoom = h('button', {
       type: 'button',
-      class: 'btn-ghost min-h-[36px] shrink-0 px-2 py-1 text-xs text-red-700',
+      class: 'btn-ghost min-h-[44px] shrink-0 px-2 py-1 text-xs text-red-700',
       text: 'Usuń pomieszczenie',
       on: {
         click: () => {
@@ -579,7 +579,7 @@
 
     const addItem = h('button', {
       type: 'button',
-      class: 'btn-secondary min-h-[40px] text-xs',
+      class: 'btn-secondary min-h-[44px] text-xs',
       text: '+ Dodaj element',
       on: {
         click: () => {
@@ -631,7 +631,7 @@
     markDamage();
     const remove = h('button', {
       type: 'button',
-      class: 'btn-ghost min-h-[36px] px-2 py-1 text-xs text-red-700',
+      class: 'btn-ghost min-h-[44px] px-2 py-1 text-xs text-red-700',
       text: 'Usuń',
       'aria-label': 'Usuń element',
       on: {
@@ -1420,6 +1420,7 @@
       const blob = await pdfMake.createPdf(dd).getBlob();
       if (full) lastGenerated = { hash, seal, rev };
       showResult(blob, full, hash);
+      if (full) renderAffiliates();
     } catch (e) {
       toast('Nie udało się wygenerować PDF: ' + (e && e.message ? e.message : 'nieznany błąd'), 'error');
     } finally {
@@ -1825,6 +1826,33 @@
     resultRows($('#r-results'), rows);
   }
 
+  // ------------------------------------------------------------------ oferty partnerskie
+
+  // Pokazywane tylko po wygenerowaniu pełnego protokołu; maks. 2; pusty lub nie-https url = ukryte.
+  function renderAffiliates() {
+    const box = $('#partner-offers');
+    const list = $('#partner-offers-list');
+    if (!box || !list) return;
+    const items = (Array.isArray(CFG.affiliates) ? CFG.affiliates : [])
+      .filter((a) => a && typeof a.text === 'string' && a.text.trim() && safeHttpsUrl(a.url))
+      .slice(0, 2);
+    list.replaceChildren(
+      ...items.map((a) =>
+        h('a', {
+          class: 'block min-h-[44px] rounded-xl border border-slate-200 p-4 hover:border-brand-600',
+          href: safeHttpsUrl(a.url).toString(),
+          target: '_blank',
+          rel: 'sponsored noopener',
+          'data-affiliate': typeof a.id === 'string' ? a.id.slice(0, 60) : null
+        }, [
+          h('span', { class: 'block text-sm font-semibold text-slate-900', text: a.text.slice(0, 120) }),
+          h('span', { class: 'mt-1 block text-xs text-slate-600', text: 'link partnerski / reklama' })
+        ])
+      )
+    );
+    box.hidden = items.length === 0;
+  }
+
   // ------------------------------------------------------------------ leady
 
   function renderPartners() {
@@ -1836,8 +1864,8 @@
       const url = safeHttpsUrl(p.url);
       const phone = typeof p.phone === 'string' && PHONE_RE.test(p.phone) ? p.phone : '';
       const links = [];
-      if (phone) links.push(h('a', { class: 'btn-primary min-h-[40px] text-xs', href: 'tel:' + phone.replace(/[^+0-9]/g, ''), text: 'Zadzwoń ' + phone }));
-      if (url) links.push(h('a', { class: 'btn-secondary min-h-[40px] text-xs', href: url.toString(), target: '_blank', rel: 'noopener noreferrer sponsored', text: 'Strona www' }));
+      if (phone) links.push(h('a', { class: 'btn-primary min-h-[44px] text-xs', href: 'tel:' + phone.replace(/[^+0-9]/g, ''), text: 'Zadzwoń ' + phone }));
+      if (url) links.push(h('a', { class: 'btn-secondary min-h-[44px] text-xs', href: url.toString(), target: '_blank', rel: 'noopener noreferrer sponsored', text: 'Strona www' }));
       cards.push(
         h('div', { class: 'space-y-2 rounded-xl border border-slate-200 p-3' }, [
           typeof p.kind === 'string' ? h('span', { class: 'badge', text: p.kind.slice(0, 40) }) : null,
@@ -1935,8 +1963,10 @@
     for (const el of $$('[data-price]')) el.textContent = PRICE_LABEL;
     for (const el of $$('[data-lead-city]')) if (CFG.leads && typeof CFG.leads.city === 'string') el.textContent = CFG.leads.city.slice(0, 40);
     const contact = $('#footer-contact');
-    if (SUPPORT_EMAIL) contact.href = 'mailto:' + SUPPORT_EMAIL;
-    else contact.hidden = true;
+    if (contact) {
+      if (SUPPORT_EMAIL) contact.href = 'mailto:' + SUPPORT_EMAIL;
+      else contact.hidden = true;
+    }
     const donate = safeHttpsUrl(CFG.payment && CFG.payment.donateUrl);
     if (donate) {
       $('#footer-donate').href = donate.toString();

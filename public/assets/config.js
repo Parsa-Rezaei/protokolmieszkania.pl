@@ -40,5 +40,12 @@ window.APP_CONFIG = Object.freeze({
     // Partnerzy wyświetlani w boksie (po podpisaniu umowy partnerskiej). Tylko adresy https://.
     // Przykład: { name: 'Kancelaria Notarialna X', kind: 'Notariusz', area: 'Łódź, Śródmieście', phone: '+48 600 000 000', url: 'https://example.pl' }
     partners: Object.freeze([])
-  })
+  }),
+
+  // Linki partnerskie pokazywane WYŁĄCZNIE po wygenerowaniu pełnego protokołu (maks. 2).
+  // Pusty url = boks ukryty. Tylko adresy https://.
+  affiliates: Object.freeze([
+    Object.freeze({ id: 'ubezpieczenie-rankomat', text: 'Ubezpiecz mieszkanie – porównaj oferty', url: '' }),
+    Object.freeze({ id: 'ubezpieczenie-mubi', text: 'Polisa dla najemcy lub właściciela w kilka minut', url: '' })
+  ])
 });

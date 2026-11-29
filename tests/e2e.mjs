@@ -39,18 +39,20 @@ globalThis.fetch = async (url, init) => {
 };
 
 const baseConfig = await readFile(join(root, 'public/assets/config.js'), 'utf8');
+const freeConfig = baseConfig.replace(/mode: '(free|stripe)'/, "mode: 'free'");
 const stripeConfig = baseConfig
-  .replace("mode: 'free'", "mode: 'stripe'")
-  .replace("stripePaymentLink: ''", "stripePaymentLink: 'https://buy.stripe.com/test_e2e'")
-  .replace('publicKeyJwk: null', 'publicKeyJwk: ' + JSON.stringify({ kty: 'EC', crv: 'P-256', x: pub.x, y: pub.y }));
-assert.notEqual(stripeConfig, baseConfig);
+  .replace(/mode: '(free|stripe)'/, "mode: 'stripe'")
+  .replace(/stripePaymentLink: '[^']*'/, "stripePaymentLink: 'https://buy.stripe.com/test_e2e'")
+  .replace(/publicKeyJwk: (null|\{[^}]*\})/, 'publicKeyJwk: ' + JSON.stringify({ kty: 'EC', crv: 'P-256', x: pub.x, y: pub.y }))
+  .replace(/affiliates: Object\.freeze\(\[[\s\S]*?\]\)/, "affiliates: [{ id: 'test-a', text: 'Oferta testowa A', url: 'https://example.com/a' }, { id: 'test-b', text: 'Oferta testowa B', url: '' }, { id: 'test-c', text: 'Oferta C', url: 'https://example.com/c' }]");
+assert.ok(stripeConfig.includes('test_e2e') && stripeConfig.includes(pub.x) && stripeConfig.includes('Oferta testowa A'));
 
 const serverEnv = {
   STRIPE_SECRET_KEY: 'rk_live_e2e',
   STRIPE_PAYMENT_LINK_ID: 'plink_E2E',
   SEAL_PRIVATE_JWK: JSON.stringify({ kty: 'EC', crv: 'P-256', x: priv.x, y: priv.y, d: priv.d })
 };
-const freeServer = await startServer({ port: 0, env: serverEnv });
+const freeServer = await startServer({ port: 0, env: serverEnv, configJs: freeConfig });
 const stripeServer = await startServer({ port: 0, env: serverEnv, configJs: stripeConfig });
 const FREE = 'http://localhost:' + freeServer.address().port;
 const STRIPE = 'http://localhost:' + stripeServer.address().port;
@@ -59,9 +61,9 @@ const browser = await chromium.launch();
 
 async function newPage() {
   const ctx = await browser.newContext({
-    viewport: { width: 390, height: 844 },
+    viewport: process.env.E2E_DESKTOP ? { width: 1366, height: 900 } : { width: 390, height: 844 },
     deviceScaleFactor: 2,
-    isMobile: true,
+    isMobile: !process.env.E2E_DESKTOP,
     hasTouch: true,
     acceptDownloads: true,
     locale: 'pl-PL',
@@ -303,8 +305,10 @@ async function fillProtocol(page) {
   log('podgląd ze znakiem wodnym');
 
   // Bez płatności – okno płatności, bez PDF
+  assert.equal(await page.locator('#partner-offers').isHidden(), true, 'brak ofert partnerskich przed płatnością');
   await page.click('#btn-pdf-full');
   await page.locator('#pay-dialog[open]').waitFor();
+  assert.equal(await page.locator('#partner-offers').isHidden(), true, 'brak ofert w oknie płatności');
   await page.click('#pay-go');
   await page.locator('#pay-error', { hasText: 'Zaznacz oba pola' }).waitFor();
   await page.check('#pay-terms');
@@ -332,6 +336,11 @@ async function fillProtocol(page) {
   const st = norm(pdfText(sealedPdf));
   assert.ok(st.includes('Pieczęć czasu serwera') && st.includes('Kod weryfikacyjny'), 'PDF z pieczęcią');
   log('pełny PDF z pieczęcią czasu serwera i QR');
+  await page.locator('#partner-offers').waitFor();
+  const offers = await page.locator('#partner-offers-list a').evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute('rel'), a.target]));
+  assert.equal(offers.length, 2, 'maks. 2 oferty, pusty url ukryty');
+  assert.ok(offers.every(([t, rel, tg]) => t.includes('link partnerski / reklama') && rel === 'sponsored noopener' && tg === '_blank'));
+  log('oferty partnerskie dopiero po pełnym PDF (2, oznaczone)');
 
   await page.click('summary:has-text("Plik danych")');
   const [dlJson] = await Promise.all([page.waitForEvent('download'), page.click('#btn-export-json')]);
