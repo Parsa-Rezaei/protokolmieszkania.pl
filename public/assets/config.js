@@ -45,7 +45,7 @@ window.APP_CONFIG = Object.freeze({
   // Linki partnerskie pokazywane WYŁĄCZNIE po wygenerowaniu pełnego protokołu (maks. 2).
   // Pusty url = boks ukryty. Tylko adresy https://.
   affiliates: Object.freeze([
-    Object.freeze({ id: 'ubezpieczenie-rankomat', text: 'Ubezpiecz mieszkanie – porównaj oferty', url: '' }),
-    Object.freeze({ id: 'ubezpieczenie-mubi', text: 'Polisa dla najemcy lub właściciela w kilka minut', url: '' })
+    Object.freeze({ id: 'ubezpieczenie-rankomat', text: 'Ubezpiecz mieszkanie – porównaj oferty', cta: 'Sprawdź ubezpieczenie mieszkania', url: 'https://partner.rankomat.pl/tracking/click/367f2bce37d6e5d681ed7e92f67e7e89' }),
+    Object.freeze({ id: 'ubezpieczenie-mubi', text: 'Polisa dla najemcy lub właściciela w kilka minut', cta: 'Sprawdź polisę', url: '' })
   ])
 });

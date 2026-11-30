@@ -43,9 +43,8 @@ const freeConfig = baseConfig.replace(/mode: '(free|stripe)'/, "mode: 'free'");
 const stripeConfig = baseConfig
   .replace(/mode: '(free|stripe)'/, "mode: 'stripe'")
   .replace(/stripePaymentLink: '[^']*'/, "stripePaymentLink: 'https://buy.stripe.com/test_e2e'")
-  .replace(/publicKeyJwk: (null|\{[^}]*\})/, 'publicKeyJwk: ' + JSON.stringify({ kty: 'EC', crv: 'P-256', x: pub.x, y: pub.y }))
-  .replace(/affiliates: Object\.freeze\(\[[\s\S]*?\]\)/, "affiliates: [{ id: 'test-a', text: 'Oferta testowa A', url: 'https://example.com/a' }, { id: 'test-b', text: 'Oferta testowa B', url: '' }, { id: 'test-c', text: 'Oferta C', url: 'https://example.com/c' }]");
-assert.ok(stripeConfig.includes('test_e2e') && stripeConfig.includes(pub.x) && stripeConfig.includes('Oferta testowa A'));
+  .replace(/publicKeyJwk: (null|\{[^}]*\})/, 'publicKeyJwk: ' + JSON.stringify({ kty: 'EC', crv: 'P-256', x: pub.x, y: pub.y }));
+assert.ok(stripeConfig.includes('test_e2e') && stripeConfig.includes(pub.x) );
 
 const serverEnv = {
   STRIPE_SECRET_KEY: 'rk_live_e2e',
@@ -337,10 +336,14 @@ async function fillProtocol(page) {
   assert.ok(st.includes('Pieczęć czasu serwera') && st.includes('Kod weryfikacyjny'), 'PDF z pieczęcią');
   log('pełny PDF z pieczęcią czasu serwera i QR');
   await page.locator('#partner-offers').waitFor();
-  const offers = await page.locator('#partner-offers-list a').evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute('rel'), a.target]));
-  assert.equal(offers.length, 2, 'maks. 2 oferty, pusty url ukryty');
-  assert.ok(offers.every(([t, rel, tg]) => t.includes('link partnerski / reklama') && rel === 'sponsored noopener' && tg === '_blank'));
-  log('oferty partnerskie dopiero po pełnym PDF (2, oznaczone)');
+  const offers = await page.locator('#partner-offers-list a').evaluateAll((as) => as.map((a) => ({ href: a.href, rel: a.getAttribute('rel'), target: a.target, text: a.textContent })));
+  assert.equal(offers.length, 1, 'tylko Rankomat (mubi ma pusty url)');
+  assert.equal(offers[0].href, 'https://partner.rankomat.pl/tracking/click/367f2bce37d6e5d681ed7e92f67e7e89');
+  assert.equal(offers[0].rel, 'sponsored noopener');
+  assert.equal(offers[0].target, '_blank');
+  for (const t of ['Reklama', 'Sprawdź ubezpieczenie mieszkania', 'link partnerski / reklama']) assert.ok(offers[0].text.includes(t), t);
+  await page.locator('#partner-offers').screenshot({ path: join(tmp, 'promo.png') });
+  log('promo Rankomat dopiero po pełnym PDF (href, rel, target, etykiety)');
 
   await page.click('summary:has-text("Plik danych")');
   const [dlJson] = await Promise.all([page.waitForEvent('download'), page.click('#btn-export-json')]);

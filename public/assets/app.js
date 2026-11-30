@@ -1839,14 +1839,19 @@
     list.replaceChildren(
       ...items.map((a) =>
         h('a', {
-          class: 'block min-h-[44px] rounded-xl border border-slate-200 p-4 hover:border-brand-600',
+          class: 'group relative block rounded-2xl border border-brand-200 bg-brand-50 p-5 pr-20 transition hover:border-brand-600 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
           href: safeHttpsUrl(a.url).toString(),
           target: '_blank',
           rel: 'sponsored noopener',
           'data-affiliate': typeof a.id === 'string' ? a.id.slice(0, 60) : null
         }, [
-          h('span', { class: 'block text-sm font-semibold text-slate-900', text: a.text.slice(0, 120) }),
-          h('span', { class: 'mt-1 block text-xs text-slate-600', text: 'link partnerski / reklama' })
+          h('span', { class: 'absolute right-3 top-3 rounded-full border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-slate-600', text: 'Reklama' }),
+          h('span', { class: 'block text-base font-semibold text-slate-900', text: a.text.slice(0, 120) }),
+          h('span', {
+            class: 'mt-3 inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-brand-600 px-4 py-2.5 text-sm leading-snug font-semibold text-white group-hover:bg-brand-700',
+            text: (typeof a.cta === 'string' && a.cta.trim() ? a.cta.slice(0, 60) : 'Sprawdź ofertę') + ' →'
+          }),
+          h('span', { class: 'mt-2 block text-xs text-slate-600', text: 'link partnerski / reklama' })
         ])
       )
     );
