@@ -10,7 +10,8 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  // § 3 rozporządzenia MS z 28.06.2004 r. w sprawie maksymalnych stawek taksy notarialnej.
+  // § 3 rozporządzenia MS z 28.06.2004 r. w sprawie maksymalnych stawek taksy notarialnej
+  // (Dz.U. 2024 poz. 1566) w brzmieniu od 5.11.2026 r. (zmiana: Dz.U. 2026 poz. 1370).
   // bp = punkty bazowe (1% = 100 bp) od nadwyżki ponad "floor".
   const NOTARY_BRACKETS = Object.freeze([
     { upTo: 3000, base: 100, floor: 0, bp: 0 },
@@ -19,18 +20,19 @@
     { upTo: 60000, base: 710, floor: 30000, bp: 100 },
     { upTo: 1000000, base: 1010, floor: 60000, bp: 40 },
     { upTo: 2000000, base: 4770, floor: 1000000, bp: 20 },
-    { upTo: Infinity, base: 6770, floor: 2000000, bp: 25 }
+    { upTo: 5000000, base: 6770, floor: 2000000, bp: 25 },
+    { upTo: Infinity, base: 14270, floor: 5000000, bp: 15 }
   ]);
 
   const VAT_PERCENT = 23;
-  const NOTARY_CAP_GR = 1000000; // 10 000 zł
-  const NOTARY_CAP_GROUP1_GR = 750000; // 7 500 zł (I grupa podatkowa)
-  const COPY_PAGE_NET_GR = 600; // 6 zł netto za każdą rozpoczętą stronę wypisu
+  const NOTARY_CAP_GR = 2500000; // 25 000 zł – tylko w progu powyżej 5 mln zł (§ 3 pkt 8)
+  const NOTARY_CAP_GROUP1_GR = 1500000; // 15 000 zł (I grupa podatkowa)
+  // § 12 ust. 1: wypis – 12 zł za strony 1–10, 10 zł za strony 11–20, 8 zł od strony 21 (netto, za każdą rozpoczętą stronę)
   const PCC_BP = 200; // 2% (art. 7 ust. 1 pkt 1 lit. a ustawy o PCC)
   const COURT_OWNERSHIP_GR = 20000; // 200 zł – wpis własności (art. 42 u.k.s.c.)
   const COURT_MORTGAGE_GR = 20000; // 200 zł – wpis hipoteki
   const COURT_NEW_KW_GR = 10000; // 100 zł – założenie księgi wieczystej
-  const KW_APPLICATION_NET_GR = 20000; // 200 zł netto – wniosek wieczystoksięgowy (§ 16 rozporządzenia, stawka maksymalna)
+  const KW_APPLICATION_NET_GR = 30000; // 300 zł netto – złożenie wniosku o wpis w księdze wieczystej (§ 15c rozporządzenia)
 
   const MAX_VALUE_GR = 100000000000; // 1 mld zł – ochrona przed absurdalnymi danymi
 
@@ -63,6 +65,12 @@
     }
     const n = Number(s);
     return Number.isFinite(n) ? n : NaN;
+  }
+
+  /** Wynagrodzenie netto (gr) za jeden wypis o danej liczbie stron wg § 12 ust. 1. */
+  function copyNetGr(pages) {
+    const n = Math.max(0, Math.trunc(pages) || 0);
+    return Math.min(n, 10) * 1200 + Math.max(0, Math.min(n, 20) - 10) * 1000 + Math.max(0, n - 20) * 800;
   }
 
   function pctOf(gr, bp) {
@@ -110,7 +118,7 @@
    * @param {number|string} p.value wartość rynkowa (zł)
    * @param {'wtorny'|'pierwotny'} p.market
    * @param {boolean} p.firstHomeExempt zwolnienie z PCC – art. 9 pkt 17 ustawy o PCC
-   * @param {boolean} p.group1 I grupa podatkowa (limit taksy 7 500 zł)
+   * @param {boolean} p.group1 I grupa podatkowa (limit taksy 15 000 zł przy wartości powyżej 5 mln zł)
    * @param {number} p.pages liczba stron aktu
    * @param {number} p.copies liczba wypisów
    * @param {boolean} p.mortgage kredyt hipoteczny (wpis hipoteki)
@@ -126,7 +134,7 @@
     const feeNet = notaryFeeGr(valueGr, !!p.group1);
     const feeVat = vatOf(feeNet);
 
-    const copiesNet = pages * copies * COPY_PAGE_NET_GR;
+    const copiesNet = copyNetGr(pages) * copies;
     const copiesVat = vatOf(copiesNet);
 
     const kwAppNet = p.kwApplication === false ? 0 : KW_APPLICATION_NET_GR;
@@ -250,6 +258,7 @@
     parseAmount,
     toGrosze,
     notaryFeeGr,
+    copyNetGr,
     notaryCosts,
     rentalTaxGr,
     rentalRoi,

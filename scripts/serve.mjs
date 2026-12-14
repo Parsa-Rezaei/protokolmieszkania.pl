@@ -77,6 +77,8 @@ export async function startServer(options = {}) {
       }
       let path = decodeURIComponent(url.pathname);
       if (path.endsWith('/')) path += 'index.html';
+      // Jak Cloudflare Pages: /strona → /strona.html
+      else if (!extname(path) && existsSync(join(pub, path + '.html'))) path += '.html';
       const file = normalize(join(pub, path));
       if (!file.startsWith(pub + sep)) {
         res.writeHead(403).end();

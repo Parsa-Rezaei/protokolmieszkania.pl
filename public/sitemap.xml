@@ -2,23 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://protokolmieszkania.pl/</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://protokolmieszkania.pl/regulamin.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://protokolmieszkania.pl/poradnik/co-wpisac-do-protokolu-zdawczo-odbiorczego</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protokolmieszkania.pl/poradnik/zwrot-kaucji-za-mieszkanie</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protokolmieszkania.pl/poradnik/protokol-przy-zakonczeniu-najmu</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://protokolmieszkania.pl/kontakt</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://protokolmieszkania.pl/regulamin</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://protokolmieszkania.pl/polityka-prywatnosci.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <loc>https://protokolmieszkania.pl/polityka-prywatnosci</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://protokolmieszkania.pl/kontakt.html</loc>
-    <lastmod>2026-11-29</lastmod>
-    <priority>0.3</priority>
   </url>
 </urlset>

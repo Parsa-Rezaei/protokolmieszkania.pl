@@ -161,6 +161,42 @@
     @apply inline-flex min-h-[44px] items-center text-slate-700 underline-offset-4 hover:text-brand-700 hover:underline;
   }
 
+  .prose-guide h2 {
+    @apply mb-2 mt-8 text-xl font-semibold tracking-tight text-slate-900;
+  }
+  .prose-guide p,
+  .prose-guide li {
+    @apply text-[15px] leading-relaxed text-slate-700;
+  }
+  .prose-guide p {
+    @apply mb-3;
+  }
+  .prose-guide ul,
+  .prose-guide ol {
+    @apply mb-4 space-y-1.5 pl-5;
+  }
+  .prose-guide article ul {
+    @apply list-disc;
+  }
+  .prose-guide article ol {
+    @apply list-decimal;
+  }
+  .prose-guide article a {
+    @apply text-brand-700 underline;
+  }
+  .prose-guide .lead {
+    @apply mt-5 text-lg leading-relaxed text-slate-800;
+  }
+  .prose-guide .note {
+    @apply mt-8 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900;
+  }
+  .prose-guide .cta {
+    @apply mt-10 rounded-2xl border border-brand-200 bg-brand-50 p-5;
+  }
+  .prose-guide nav ul {
+    @apply list-none pl-0;
+  }
+
 .skip-link {
   position: absolute;
   left: -9999px;

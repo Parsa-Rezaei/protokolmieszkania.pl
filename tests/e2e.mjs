@@ -258,10 +258,10 @@ async function fillProtocol(page) {
   await page.goto(FREE + '/#notariusz');
   await page.locator('#n-results').waitFor();
   const n = norm(await page.textContent('#n-results'));
-  assert.ok(n.includes('2770,00 zł') && n.includes('637,10 zł') && n.includes('10 000,00 zł') && n.includes('14 348,30 zł'), n);
-  await page.fill('#n-value', '2 500 000');
+  assert.ok(n.includes('2770,00 zł') && n.includes('637,10 zł') && n.includes('10 000,00 zł') && n.includes('14 766,50 zł'), n);
+  await page.fill('#n-value', '6 000 000');
   await page.check('#n-group1');
-  assert.ok(norm(await page.textContent('#n-results')).includes('7500,00 zł'));
+  assert.ok(norm(await page.textContent('#n-results')).includes('15 000,00 zł'));
   await page.uncheck('#n-group1');
   await page.check('#n-first-home');
   assert.ok(norm(await page.textContent('#n-results')).includes('zwolnienie'));

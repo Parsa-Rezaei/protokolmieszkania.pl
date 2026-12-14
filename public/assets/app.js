@@ -1761,7 +1761,8 @@
     '710 zł + 1% od nadwyżki ponad 30 000 zł',
     '1 010 zł + 0,4% od nadwyżki ponad 60 000 zł',
     '4 770 zł + 0,2% od nadwyżki ponad 1 000 000 zł',
-    '6 770 zł + 0,25% od nadwyżki ponad 2 000 000 zł (limit 10 000 zł / 7 500 zł)'
+    '6 770 zł + 0,25% od nadwyżki ponad 2 000 000 zł',
+    '14 270 zł + 0,15% od nadwyżki ponad 5 000 000 zł (limit 25 000 zł / 15 000 zł dla I grupy podatkowej)'
   ];
 
   function renderNotary() {
@@ -1783,9 +1784,9 @@
     const rows = [
       ['Taksa notarialna netto (maks.)', F(r.feeNet)],
       ['VAT 23% od taksy', F(r.feeVat)],
-      ['Wypisy: ' + Math.max(0, Math.trunc(Number(inp.pages)) || 0) + ' str. × ' + Math.max(0, Math.trunc(Number(inp.copies)) || 0) + ' egz. × 6 zł + VAT', F(r.copiesGross)]
+      ['Wypisy: ' + Math.max(0, Math.trunc(Number(inp.pages)) || 0) + ' str. × ' + Math.max(0, Math.trunc(Number(inp.copies)) || 0) + ' egz. (12/10/8 zł za stronę) + VAT', F(r.copiesGross)]
     ];
-    if (r.kwAppNet) rows.push(['Wniosek wieczystoksięgowy (200 zł + VAT)', F(r.kwAppGross)]);
+    if (r.kwAppNet) rows.push(['Wniosek wieczystoksięgowy (300 zł + VAT)', F(r.kwAppGross)]);
     rows.push(['Razem dla notariusza (brutto)', F(r.notaryGross)]);
     if (r.market === 'pierwotny') rows.push(['PCC', 'nie dotyczy (VAT w cenie)']);
     else if (r.pccExempt) rows.push(['PCC 2%', 'zwolnienie – 0,00 zł']);

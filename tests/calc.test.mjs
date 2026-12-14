@@ -32,17 +32,19 @@ test('taksa notarialna: wszystkie progi § 3 i ich granice', () => {
   assert.equal(fee(1500000), 5770);
   assert.equal(fee(2000000), 6770);
   assert.equal(fee(2200000), 7270);
-  // limit 7 500 zł dla I grupy osiągany przy 2 292 000 zł
-  assert.equal(fee(2292000, true), 7500);
-  assert.equal(fee(2500000, true), 7500);
+  // od 5.11.2026 (Dz.U. 2026 poz. 1370): brak limitu 10 000 / 7 500 zł w progu 2–5 mln zł
+  assert.equal(fee(2500000, true), 8020);
   assert.equal(fee(2500000, false), 8020);
-  // limit 10 000 zł osiągany przy 3 292 000 zł
-  assert.equal(fee(3292000), 10000);
-  assert.equal(fee(9000000), 10000);
+  assert.equal(fee(5000000), 14270);
+  assert.equal(fee(6000000), 15770);
+  // próg powyżej 5 mln zł: limit 25 000 zł, dla I grupy 15 000 zł
+  assert.equal(fee(6000000, true), 15000);
+  assert.equal(fee(12153334), 25000);
+  assert.equal(fee(50000000), 25000);
 });
 
 test('ciągłość skali – brak skoków na granicach progów', () => {
-  for (const b of [3000, 10000, 30000, 60000, 1000000, 2000000]) {
+  for (const b of [3000, 10000, 30000, 60000, 1000000, 2000000, 5000000]) {
     const a = Calc.notaryFeeGr(zl(b));
     const c = Calc.notaryFeeGr(zl(b) + 100);
     assert.ok(c >= a && c - a <= 3, `granica ${b}: ${a} -> ${c}`);
@@ -53,13 +55,22 @@ test('koszty transakcji – rynek wtórny, kredyt, 500 000 zł', () => {
   const r = Calc.notaryCosts({ value: '500 000', market: 'wtorny', pages: 10, copies: 4, mortgage: true, kwApplication: true });
   assert.equal(r.feeNet, zl(2770));
   assert.equal(r.feeVat, zl(637.1));
-  assert.equal(r.copiesNet, zl(240));
-  assert.equal(r.copiesVat, zl(55.2));
-  assert.equal(r.kwAppGross, zl(246));
+  assert.equal(r.copiesNet, zl(480)); // 10 stron × 12 zł × 4 egz.
+  assert.equal(r.copiesVat, zl(110.4));
+  assert.equal(r.kwAppGross, zl(369)); // 300 zł + 23% VAT (§ 15c)
   assert.equal(r.pcc, zl(10000));
   assert.equal(r.courtTotal, zl(400));
-  assert.equal(r.total, zl(2770 + 637.1 + 240 + 55.2 + 246 + 10000 + 400));
+  assert.equal(r.total, zl(2770 + 637.1 + 480 + 110.4 + 369 + 10000 + 400));
   assert.equal(r.totalWithPrice, r.total + zl(500000));
+});
+
+test('wypisy wg § 12 ust. 1 (od 5.11.2026): 12 / 10 / 8 zł za stronę', () => {
+  assert.equal(Calc.copyNetGr(0), 0);
+  assert.equal(Calc.copyNetGr(1), zl(12));
+  assert.equal(Calc.copyNetGr(10), zl(120));
+  assert.equal(Calc.copyNetGr(11), zl(130));
+  assert.equal(Calc.copyNetGr(20), zl(220));
+  assert.equal(Calc.copyNetGr(25), zl(260));
 });
 
 test('PCC: zwolnienie pierwszego mieszkania i rynek pierwotny', () => {
