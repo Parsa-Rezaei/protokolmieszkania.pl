@@ -1977,6 +1977,8 @@
     if (donate) {
       $('#footer-donate').href = donate.toString();
       $('#footer-donate').hidden = false;
+    } else {
+      $('#footer-donate').remove();
     }
 
     const autosavePref = LS.get(AUTOSAVE_KEY);
