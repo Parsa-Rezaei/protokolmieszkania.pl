@@ -51,26 +51,35 @@ test('ciągłość skali – brak skoków na granicach progów', () => {
   }
 });
 
-test('koszty transakcji – rynek wtórny, kredyt, 500 000 zł', () => {
+test('koszty transakcji – rynek wtórny, kredyt, 500 000 zł (sprzedaż lokalu: ½ stawki, § 6 pkt 19)', () => {
   const r = Calc.notaryCosts({ value: '500 000', market: 'wtorny', pages: 10, copies: 4, mortgage: true, kwApplication: true });
-  assert.equal(r.feeNet, zl(2770));
-  assert.equal(r.feeVat, zl(637.1));
+  assert.equal(r.feeFull, zl(2770));
+  assert.equal(r.feeNet, zl(1385));
+  assert.equal(r.feeVat, zl(318.55));
   assert.equal(r.copiesNet, zl(480)); // 10 stron × 12 zł × 4 egz.
   assert.equal(r.copiesVat, zl(110.4));
   assert.equal(r.kwAppGross, zl(369)); // 300 zł + 23% VAT (§ 15c)
   assert.equal(r.pcc, zl(10000));
   assert.equal(r.courtTotal, zl(400));
-  assert.equal(r.total, zl(2770 + 637.1 + 480 + 110.4 + 369 + 10000 + 400));
+  assert.equal(r.total, zl(1385 + 318.55 + 480 + 110.4 + 369 + 10000 + 400));
+  assert.equal(r.total, zl(13062.95));
   assert.equal(r.totalWithPrice, r.total + zl(500000));
+  const full = Calc.notaryCosts({ value: '500 000', market: 'wtorny', flatSale: false, pages: 0, copies: 0, kwApplication: false });
+  assert.equal(full.feeNet, zl(2770), 'flatSale:false = pełna stawka z § 3');
 });
 
-test('wypisy wg § 12 ust. 1 (od 5.11.2026): 12 / 10 / 8 zł za stronę', () => {
-  assert.equal(Calc.copyNetGr(0), 0);
-  assert.equal(Calc.copyNetGr(1), zl(12));
-  assert.equal(Calc.copyNetGr(10), zl(120));
-  assert.equal(Calc.copyNetGr(11), zl(130));
-  assert.equal(Calc.copyNetGr(20), zl(220));
-  assert.equal(Calc.copyNetGr(25), zl(260));
+test('przykład ze strony /kalkulator-taksy-notarialnej-pcc: 500 000 zł, bez kredytu, 10 stron, 3 wypisy', () => {
+  const r = Calc.notaryCosts({ value: '500 000', market: 'wtorny', pages: 10, copies: 3, mortgage: false, kwApplication: true });
+  assert.equal(r.feeNet + r.feeVat, zl(1703.55));
+  assert.equal(r.copiesGross, zl(442.8));
+  assert.equal(r.total, zl(12715.35));
+});
+
+test('taksa przy sprzedaży lokalu na 3 stałych wejściach (połowa stawki z § 3)', () => {
+  const fee = (v) => Calc.notaryCosts({ value: v, market: 'wtorny', pages: 0, copies: 0, kwApplication: false }).feeNet / 100;
+  assert.equal(fee(3000), 50);
+  assert.equal(fee(250000), 1010 / 2 + (250000 - 60000) * 0.002); // 505 + 380 = 885
+  assert.equal(fee(6000000), 15770 / 2);
 });
 
 test('PCC: zwolnienie pierwszego mieszkania i rynek pierwotny', () => {
@@ -110,4 +119,10 @@ test('rentowność najmu', () => {
   const zero = Calc.rentalRoi({ monthlyRent: '', months: 99, investment: 0 });
   assert.equal(zero.months, 12);
   assert.equal(zero.grossYield, null);
+});
+
+test('ryczałt od najmu – 3 stałe wejścia (strona /kalkulator-ryczaltu-od-najmu)', () => {
+  assert.equal(Calc.rentalTaxGr(zl(33000), false).tax, zl(2805));
+  assert.equal(Calc.rentalTaxGr(zl(120000), false).tax, zl(11000)); // 8 500 + 12,5% × 20 000
+  assert.equal(Calc.rentalTaxGr(zl(250000), true).tax, zl(23250)); // 17 000 + 12,5% × 50 000
 });

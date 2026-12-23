@@ -193,6 +193,41 @@
   .prose-guide .cta {
     @apply mt-10 rounded-2xl border border-brand-200 bg-brand-50 p-5;
   }
+  .prose-guide .answerbox {
+    @apply mt-6 rounded-2xl border border-brand-200 bg-brand-50 p-4;
+  }
+  .prose-guide .answerbox h2 {
+    @apply mb-1 mt-0 text-base;
+  }
+  .prose-guide .answerbox p,
+  .prose-guide .answerbox li {
+    @apply text-sm text-slate-800;
+  }
+  .prose-guide .answerbox ul {
+    @apply mb-0 mt-1 list-disc;
+  }
+  .prose-guide table {
+    @apply my-4 w-full border-collapse text-left text-sm;
+  }
+  .prose-guide th,
+  .prose-guide td {
+    @apply border-b border-slate-200 px-2 py-2 align-top text-slate-800;
+  }
+  .prose-guide th {
+    @apply bg-slate-50 font-semibold;
+  }
+  .prose-guide .tablewrap {
+    @apply overflow-x-auto;
+  }
+  .prose-guide .faq-item {
+    @apply mb-2 rounded-xl border border-slate-200 px-4 py-1;
+  }
+  .prose-guide .faq-item summary {
+    @apply flex min-h-[44px] items-center font-semibold text-slate-900;
+  }
+  .prose-guide .faq-item p {
+    @apply mb-3 mt-1;
+  }
   .prose-guide nav ul {
     @apply list-none pl-0;
   }

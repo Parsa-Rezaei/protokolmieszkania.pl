@@ -6,12 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { FAQ } from './faq.mjs';
 import { guidePage } from '../src/pages/layout.mjs';
 import { GUIDES } from '../src/pages/guides.mjs';
+import { TOOLS } from '../src/pages/tools.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
 const SITE = 'https://protokolmieszkania.pl';
 const NAME = 'ProtokolMieszkania.pl';
-const UPDATED = '2026-12-14';
+const UPDATED = '2026-12-23'; // data rzeczywistej zmiany stron regenerowanych w tym wydaniu
+const LEGAL_UPDATED = '2026-12-18'; // regulamin / kontakt: ostatnia zmiana treści
 const MONTHS = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 const plDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y} r.`; };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -28,8 +30,9 @@ const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.m
 const PAGES = [
   { file: 'index.html', path: '/', updated: UPDATED, priority: '1.0' },
   ...GUIDES.map((g) => ({ file: g.file, path: g.path, updated: UPDATED, priority: '0.8', guide: g })),
-  { file: 'kontakt.html', path: '/kontakt', updated: UPDATED, priority: '0.4', name: 'O serwisie i kontakt', type: 'AboutPage' },
-  { file: 'regulamin.html', path: '/regulamin', updated: UPDATED, priority: '0.2', name: 'Regulamin' },
+  ...TOOLS.map((g) => ({ file: g.file, path: g.path, updated: UPDATED, priority: '0.8', guide: g })),
+  { file: 'kontakt.html', path: '/kontakt', updated: '2026-12-14', priority: '0.4', name: 'O serwisie i kontakt', type: 'AboutPage' },
+  { file: 'regulamin.html', path: '/regulamin', updated: LEGAL_UPDATED, priority: '0.2', name: 'Regulamin' },
   { file: 'polityka-prywatnosci.html', path: '/polityka-prywatnosci', updated: UPDATED, priority: '0.2', name: 'Polityka prywatności i cookies' }
 ];
 
@@ -44,7 +47,7 @@ const titleOf = (html) => /<title>([^<]*)<\/title>/.exec(html)[1];
 const descOf = (html) => /<meta name="description" content="([^"]*)">/.exec(html)[1];
 
 // 1. Poradniki
-for (const g of GUIDES) {
+for (const g of [...GUIDES, ...TOOLS]) {
   writeFileSync(join(pub, g.file), guidePage({ ...g, updated: UPDATED, updatedLabel: plDate(UPDATED) }));
 }
 
@@ -78,8 +81,10 @@ for (const p of PAGES) {
   } else if (p.guide) {
     graph = [
       { '@type': 'Article', '@id': url + '#article', headline: p.guide.h1, description: p.guide.description, inLanguage: 'pl-PL', mainEntityOfPage: url, datePublished: p.guide.published, dateModified: p.updated, author: { '@id': SITE + '/#organization' }, publisher: { '@id': SITE + '/#organization' }, image: SITE + '/og-image.png' },
-      crumbs([['Strona główna', SITE + '/'], [p.guide.h1]]),
-      org
+      crumbs([['Strona główna', SITE + '/'], [p.guide.crumb || p.guide.h1]]),
+      org,
+      website,
+      ...(p.guide.faq ? [{ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: p.guide.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])
     ];
   } else {
     graph = [

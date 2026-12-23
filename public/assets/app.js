@@ -1779,10 +1779,10 @@
     }
     const r = Calc.notaryCosts(inp);
     lastNotary = r;
-    $('#n-bracket-info').textContent = 'Próg ' + r.bracket + ': ' + BRACKET_TEXT[r.bracket - 1] + '.';
+    $('#n-bracket-info').textContent = 'Próg ' + r.bracket + ' (§ 3): ' + BRACKET_TEXT[r.bracket - 1] + '. Stawka z § 3 dla tej wartości: ' + Calc.formatPLN(r.feeFull) + '; przy sprzedaży lokalu mieszkalnego maksymalna stawka to jej połowa (§ 6 pkt 19).';
     const F = Calc.formatPLN;
     const rows = [
-      ['Taksa notarialna netto (maks.)', F(r.feeNet)],
+      ['Taksa notarialna netto (maks., ½ stawki z § 3)', F(r.feeNet)],
       ['VAT 23% od taksy', F(r.feeVat)],
       ['Wypisy: ' + Math.max(0, Math.trunc(Number(inp.pages)) || 0) + ' str. × ' + Math.max(0, Math.trunc(Number(inp.copies)) || 0) + ' egz. (12/10/8 zł za stronę) + VAT', F(r.copiesGross)]
     ];

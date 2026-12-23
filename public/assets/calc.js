@@ -131,7 +131,11 @@
     const pages = clampInt(p.pages, 0, 500);
     const copies = clampInt(p.copies, 0, 50);
 
-    const feeNet = notaryFeeGr(valueGr, !!p.group1);
+    // § 6 pkt 19: za akt notarialny dokumentujący umowę sprzedaży lokalu mieszkalnego maksymalna stawka
+    // wynosi połowę stawki z § 3 (kalkulator dotyczy zakupu mieszkania; flatSale:false = pełna stawka z § 3).
+    const feeFull = notaryFeeGr(valueGr, !!p.group1);
+    const halfRate = p.flatSale !== false;
+    const feeNet = halfRate ? Math.round(feeFull / 2) : feeFull;
     const feeVat = vatOf(feeNet);
 
     const copiesNet = copyNetGr(pages) * copies;
@@ -162,6 +166,8 @@
       valueGr,
       market,
       bracket: bracketIndex(valueGr) + 1,
+      feeFull,
+      halfRate,
       feeNet,
       feeVat,
       feeGross: feeNet + feeVat,

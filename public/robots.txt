@@ -1,4 +1,23 @@
+# Wszystkie roboty (w tym wyszukiwarki i asystenci AI) mogą indeksować i czytać serwis.
+# Blokada dotyczy wyłącznie /api/ (funkcja serwerowa płatności).
+
 User-agent: *
+Allow: /
+Disallow: /api/
+
+# Jawne zezwolenia dla robotów wyszukiwarek i AI (grupa z własną nazwą ignoruje grupę *, więc /api/ powtórzono).
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 

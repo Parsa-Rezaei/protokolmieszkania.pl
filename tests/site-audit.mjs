@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8788').replace(/\/$/, '');
 const R = [];
 const rec = (name, ok, note = '') => { R.push(ok); console.log((ok ? 'PASS' : 'FAIL') + ' | ' + name + (note ? ' | ' + note : '')); };
-const PAGES = ['/', '/kontakt', '/regulamin', '/polityka-prywatnosci', '/poradnik/co-wpisac-do-protokolu-zdawczo-odbiorczego', '/poradnik/zwrot-kaucji-za-mieszkanie', '/poradnik/protokol-przy-zakonczeniu-najmu'];
+const PAGES = ['/', '/kalkulator-taksy-notarialnej-pcc', '/kalkulator-ryczaltu-od-najmu', '/protokol-najem-okazjonalny', '/kontakt', '/regulamin', '/polityka-prywatnosci', '/poradnik/co-wpisac-do-protokolu-zdawczo-odbiorczego', '/poradnik/zwrot-kaucji-za-mieszkanie', '/poradnik/protokol-przy-zakonczeniu-najmu'];
 const BAD = [/\[imię/i, /\[adres/i, /\[e-mail/i, /\[uzupełnij/i, /TWOJA-DOMENA/i, /Wzór regulaminu/i, /WZÓR DO UZUPEŁNIENIA/, /\[ \.\.\. \]/, /\[DATA/, /\[IMIĘ/, /lorem ipsum/i, /undefined|NaN zł/];
 
 const b = await chromium.launch();
@@ -60,9 +60,9 @@ rec('tryb płatności produkcyjny = stripe (nie demo/free)', cfg.mode === 'strip
 // kalkulator – 3 wejścia (w tym skrajne)
 await page.goto(BASE + '/#notariusz');
 const cases = [
-  { v: '500 000', exp: ['2770,00 zł', '637,10 zł', '14 766,50 zł'], note: 'typowy 500 tys.' },
-  { v: '3 000', exp: ['100,00 zł'], note: 'brzeg: 3 000 zł → taksa 100 zł' },
-  { v: '6 000 000', exp: ['15 770,00 zł'], note: 'skrajny: > 5 mln zł (od 5.11.2026)' }
+  { v: '500 000', exp: ['1385,00 zł', '318,55 zł', '13 062,95 zł'], note: 'typowy 500 tys.' },
+  { v: '3 000', exp: ['50,00 zł'], note: 'brzeg: 3 000 zł → taksa ½ × 100 zł' },
+  { v: '6 000 000', exp: ['7885,00 zł'], note: 'skrajny: > 5 mln zł (od 5.11.2026)' }
 ];
 const norm = (s) => s.replace(/[\s\u00a0\u202f]+/g, ' ');
 for (const c of cases) {

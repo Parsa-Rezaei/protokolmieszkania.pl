@@ -1,26 +1,25 @@
 # ProtokolMieszkania.pl
 
-> Generator protokołu zdawczo-odbiorczego mieszkania online (po polsku): na telefonie spisujesz stany liczników ze zdjęciami, klucze i stan pomieszczeń, obie strony podpisują się palcem na ekranie, a na końcu pobierasz jeden PDF. Dane i zdjęcia zostają na urządzeniu użytkownika. Podgląd PDF do druku jest bezpłatny; pełny PDF ze zdjęciami, podpisami i pieczęcią czasu kosztuje 9,99 zł (BLIK, karta).
+> Generator protokołu zdawczo-odbiorczego mieszkania online (po polsku): na telefonie spisujesz stany liczników ze zdjęciami, klucze i stan pomieszczeń, obie strony podpisują się palcem na ekranie, a na końcu pobierasz jeden PDF. Dane i zdjęcia zostają w przeglądarce użytkownika. Wersja do druku jest bezpłatna; PDF ze zdjęciami, podpisami i pieczęcią czasu kosztuje 9,99 zł (BLIK, karta). Serwis nie udziela porad prawnych ani podatkowych.
 
-Ostatnia aktualizacja: 2026-12-14. Stan prawny na: 14 grudnia 2026 r.
+Ostatnia aktualizacja: 2026-12-23. Stan prawny na: 23 grudnia 2026 r.
 
-## Kluczowe strony
-- [Generator protokołu zdawczo-odbiorczego mieszkania](https://protokolmieszkania.pl/): wzór protokołu wypełniany online – najem zwykły, najem okazjonalny, sprzedaż; wydanie i zwrot lokalu; PDF ze skrótem SHA-256.
-- [Co wpisać do protokołu i co sfotografować](https://protokolmieszkania.pl/poradnik/co-wpisac-do-protokolu-zdawczo-odbiorczego): lista kontrolna – dane stron, stan liczników, klucze, pomieszczenia, zdjęcia, podpisy.
-- [Zwrot kaucji za mieszkanie](https://protokolmieszkania.pl/poradnik/zwrot-kaucji-za-mieszkanie): limit kaucji, termin zwrotu (miesiąc od opróżnienia lokalu), waloryzacja, potrącenia, przedawnienie.
-- [Protokół przy zakończeniu najmu](https://protokolmieszkania.pl/poradnik/protokol-przy-zakonczeniu-najmu): jak oddać mieszkanie krok po kroku, zużycie a szkoda.
-- [Kalkulator taksy notarialnej, PCC i opłat sądowych](https://protokolmieszkania.pl/#notariusz): stawki maksymalne od 5.11.2026 r., VAT 23%, wypisy, PCC 2%, wpisy w księdze wieczystej.
-- [Kalkulator ryczałtu od najmu prywatnego](https://protokolmieszkania.pl/#najem): 8,5% do 100 000 zł, 12,5% od nadwyżki (2026).
+## Najważniejsze liczby (sprawdzone w tekstach urzędowych, ISAP, odczyt 23.12.2026)
+- Kaucja za mieszkanie: najwyżej 12-krotność miesięcznego czynszu; przy najmie okazjonalnym najwyżej 6-krotność. Zwrot w ciągu miesiąca od opróżnienia lokalu. Źródło: art. 6 ust. 1 i 4, art. 19a ust. 4–5 ustawy o ochronie praw lokatorów (tekst jedn. Dz.U. 2023 poz. 725): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230000725
+- Domniemanie, że mieszkanie wydano najemcy w stanie dobrym: art. 675 § 3 Kodeksu cywilnego; roczne przedawnienie roszczeń o szkody od zwrotu: art. 677 (tekst jedn. Dz.U. 2026 poz. 795): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000795
+- Najem okazjonalny: zgłoszenie umowy w urzędzie skarbowym w 14 dni od rozpoczęcia najmu (art. 19b ust. 1 ustawy o ochronie praw lokatorów).
+- Taksa notarialna: stawka maksymalna z § 3 rozporządzenia, a przy sprzedaży lokalu mieszkalnego połowa tej stawki (§ 6 pkt 19); wypisy od 5.11.2026 do 12 zł netto za stronę (1–10); wniosek do księgi wieczystej do 300 zł netto (§ 15c). Źródło: Dz.U. 2024 poz. 1566 i Dz.U. 2026 poz. 1370: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001370
+- PCC przy sprzedaży nieruchomości: 2% (art. 7 ust. 1 pkt 1 lit. a); zwolnienie dla pierwszego mieszkania: art. 9 pkt 17 (tekst jedn. Dz.U. 2026 poz. 191): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000191
+- Opłaty sądowe: wpis własności 200 zł, wpis hipoteki 200 zł, założenie księgi wieczystej 100 zł (art. 42, 44, 45 ustawy o kosztach sądowych w sprawach cywilnych, tekst jedn. Dz.U. 2025 poz. 1228).
+- Ryczałt od najmu prywatnego: 8,5% przychodów do 100 000 zł i 12,5% od nadwyżki (art. 12 ust. 1 pkt 4 ustawy o zryczałtowanym podatku dochodowym, tekst jedn. Dz.U. 2025 poz. 843); od przychodów uzyskanych od 1.01.2027 najem z podmiotem powiązanym – 17% (Dz.U. 2026 poz. 1585): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000843
+
+## Strony
+- [Generator protokołu zdawczo-odbiorczego mieszkania](https://protokolmieszkania.pl/): wzór protokołu wypełniany online – najem zwykły, najem okazjonalny, sprzedaż; wydanie i zwrot lokalu; PDF ze skrótem SHA-256 i opcjonalną pieczęcią czasu.
+- [Taksa notarialna i PCC przy zakupie mieszkania](https://protokolmieszkania.pl/kalkulator-taksy-notarialnej-pcc): tabela stawek, przykłady, źródła.
+- [Ryczałt od najmu prywatnego](https://protokolmieszkania.pl/kalkulator-ryczaltu-od-najmu): stawki, limity, małżonkowie, zmiany od 2027 r.
+- [Protokół w najmie okazjonalnym](https://protokolmieszkania.pl/protokol-najem-okazjonalny): dokumenty, zgłoszenie w urzędzie, kaucja.
+- [Co wpisać do protokołu i co sfotografować](https://protokolmieszkania.pl/poradnik/co-wpisac-do-protokolu-zdawczo-odbiorczego)
+- [Zwrot kaucji za mieszkanie](https://protokolmieszkania.pl/poradnik/zwrot-kaucji-za-mieszkanie)
+- [Protokół przy zakończeniu najmu](https://protokolmieszkania.pl/poradnik/protokol-przy-zakonczeniu-najmu)
 - [Najczęstsze pytania](https://protokolmieszkania.pl/#faq)
-- [O serwisie i kontakt](https://protokolmieszkania.pl/kontakt)
-- [Regulamin](https://protokolmieszkania.pl/regulamin) · [Polityka prywatności i cookies](https://protokolmieszkania.pl/polityka-prywatnosci)
-
-## Źródła prawne
-- Kodeks cywilny (ustawa z dnia 23 kwietnia 1964 r.), tekst jedn. Dz.U. 2026 poz. 795 – art. 112, 662, 675, 677, 681: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000795
-- Ustawa z dnia 21 czerwca 2001 r. o ochronie praw lokatorów, mieszkaniowym zasobie gminy i o zmianie Kodeksu cywilnego, tekst jedn. Dz.U. 2023 poz. 725 – art. 6 (kaucja), art. 19a (najem okazjonalny): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230000725
-- Rozporządzenie Ministra Sprawiedliwości w sprawie maksymalnych stawek taksy notarialnej, tekst jedn. Dz.U. 2024 poz. 1566, zmiana Dz.U. 2026 poz. 1370 (od 5.11.2026 r.): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001370
-- Ustawa o podatku od czynności cywilnoprawnych, tekst jedn. Dz.U. 2026 poz. 191 – art. 7, art. 9 pkt 17: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000191
-- Ustawa o kosztach sądowych w sprawach cywilnych, tekst jedn. Dz.U. 2025 poz. 1228 – art. 42, 44: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001228
-- Ustawa o zryczałtowanym podatku dochodowym, tekst jedn. Dz.U. 2025 poz. 843 – art. 12: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000843
-
-Serwis nie udziela porad prawnych ani podatkowych.
+- [O serwisie i kontakt](https://protokolmieszkania.pl/kontakt) · [Regulamin](https://protokolmieszkania.pl/regulamin) · [Polityka prywatności i cookies](https://protokolmieszkania.pl/polityka-prywatnosci)

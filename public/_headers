@@ -16,5 +16,9 @@
 /og-image.png
   Cross-Origin-Resource-Policy: cross-origin
 
+/llms.txt
+  X-Robots-Tag: noindex
+  Content-Type: text/plain; charset=utf-8
+
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8

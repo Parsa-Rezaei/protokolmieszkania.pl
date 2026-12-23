@@ -10,8 +10,8 @@ export const FAQ = [
     a: 'Datę i adres, dane obu stron, numery i stany wszystkich liczników, liczbę kluczy, pilotów i chipów, stan każdego pomieszczenia i wyposażenia, opis usterek ze zdjęciami, kwotę kaucji oraz uwagi stron. Na końcu protokół podpisują obie strony.'
   },
   {
-    q: 'Czy protokół zdawczo-odbiorczy jest obowiązkowy?',
-    a: 'Nie, przepisy go nie wymagają, ale bez niego trudno udowodnić stan lokalu. Kodeks cywilny domniemywa, że rzecz została wydana najemcy w stanie dobrym i przydatnym do umówionego użytku (art. 675 § 3 KC), dlatego protokół chroni obie strony.'
+    q: 'Po co spisywać protokół zdawczo-odbiorczy?',
+    a: 'Protokół jest dowodem stanu mieszkania w dniu przekazania. Kodeks cywilny domniemywa, że rzecz została wydana najemcy w stanie dobrym i przydatnym do umówionego użytku (art. 675 § 3 KC), dlatego protokół z wejścia chroni najemcę, a protokół ze zwrotu – wynajmującego.'
   },
   {
     q: 'Kiedy wynajmujący musi zwrócić kaucję?',
@@ -24,10 +24,6 @@ export const FAQ = [
   {
     q: 'Jakie liczniki spisać przy przekazaniu mieszkania?',
     a: 'Wszystkie, które są w lokalu: prąd (w taryfie G12 dwa odczyty – dzienny i nocny), wodę zimną i ciepłą (często po dwa liczniki: w kuchni i w łazience), gaz oraz podzielniki lub licznik ciepła. Zapisz numer seryjny, odczyt i zrób zdjęcie każdego licznika.'
-  },
-  {
-    q: 'Kto płaci za drobne naprawy w wynajmowanym mieszkaniu?',
-    a: 'Najemca. Drobne nakłady połączone ze zwykłym używaniem obciążają najemcę (art. 662 § 2 KC), np. drobne naprawy podłóg, drzwi i okien oraz malowanie ścian (art. 681 KC). Za zużycie wynikające z prawidłowego używania najemca nie odpowiada (art. 675 § 1 KC).'
   },
   {
     q: 'Ile czasu ma wynajmujący na roszczenia o zniszczenia mieszkania?',
@@ -43,7 +39,11 @@ export const FAQ = [
   },
   {
     q: 'Ile wynosi maksymalna taksa notarialna przy zakupie mieszkania?',
-    a: 'Przy wartości od 60 000 zł do 1 000 000 zł maksymalnie 1010 zł plus 0,4% od nadwyżki ponad 60 000 zł, netto. Przy cenie 500 000 zł to 2770 zł netto, czyli 3407,10 zł z 23% VAT. Od 5 listopada 2026 r. wypis aktu kosztuje do 12 zł netto za stronę (strony 1–10), a złożenie wniosku do księgi wieczystej do 300 zł netto; dochodzą opłaty sądowe i – na rynku wtórnym – PCC 2%.'
+    a: 'Stawka maksymalna zależy od wartości mieszkania (§ 3 rozporządzenia o maksymalnych stawkach taksy notarialnej), a przy sprzedaży lokalu mieszkalnego wynosi połowę tej stawki (§ 6 pkt 19). Dla 500 000 zł stawka z § 3 to 2770 zł, więc maksimum to 1385 zł netto, czyli 1703,55 zł z VAT 23%. Od 5 listopada 2026 r. wypis aktu kosztuje do 12 zł netto za stronę (strony 1–10), a wniosek do księgi wieczystej do 300 zł netto; dochodzą opłaty sądowe i – na rynku wtórnym – PCC 2%.'
+  },
+  {
+    q: 'Kiedy nie płaci się PCC przy zakupie mieszkania?',
+    a: 'Zwolniony z PCC jest zakup pierwszego mieszkania lub domu przez osobę fizyczną, która w dniu sprzedaży i wcześniej nie miała prawa własności lokalu mieszkalnego, domu ani udziału w nich, z wyjątkiem udziału do 50% nabytego w spadku (art. 9 pkt 17 ustawy o PCC). PCC nie dotyczy też sprzedaży opodatkowanej VAT, np. zakupu od dewelopera (art. 2 pkt 4 lit. a).'
   },
   {
     q: 'Jaki jest ryczałt od najmu prywatnego w 2026 roku?',
