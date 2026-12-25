@@ -1,5 +1,5 @@
 // Wspólny szablon podstron (poradniki). Używany przez scripts/build-pages.mjs.
-export const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
+export const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://aiweblifting.com; style-src 'self'; img-src 'self' https://aiweblifting.com; connect-src 'self' https://cloudflareinsights.com https://aiweblifting.com wss://aiweblifting.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src https://aiweblifting.com; media-src https://aiweblifting.com https://storage.googleapis.com";
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -81,6 +81,7 @@ ${faq ? `      <section aria-labelledby="h-faq"><h2 id="h-faq">Najczęstsze pyta
       <a class="footer-link" href="/kontakt">O serwisie / Kontakt</a>
     </nav>
   </footer>
+<script src="https://aiweblifting.com/widget.js" data-client="protokolmieszkania-pl" data-token="02fddd0e-673b-4232-91cd-fe3223607d58" async></script>
 </body>
 </html>
 `;
